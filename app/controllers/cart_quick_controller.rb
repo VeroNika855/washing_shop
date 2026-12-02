@@ -1,4 +1,6 @@
 class CartQuickController < ApplicationController
+  before_action :require_login
+
   def create
     product = Product.active.find(params[:product_id])
 

@@ -14,12 +14,13 @@
   </div>
 
   <div class="pdp-info">
-    <div class="pdp-info">
-      <%= render "favorites/heart", product: @product %>
+    <%= render "favorites/heart", product: @product %>
     <p class="pdp-brand"><%= @product.manufacturer %></p>
     <h1><%= @product.name %></h1>
     <%= render "reviews/stars", product: @product %>
-    <p class="pdp-model"><%= t("product.pg_model") %>: <%= @product.model_number %></p>
+    <% if @product.model_number.present? %>
+      <p class="pdp-model"><%= t("product.pg_model") %>: <%= @product.model_number %></p>
+    <% end %>
 
     <div class="pdp-price"><%= price_tag(@product) %></div>
 
@@ -35,11 +36,13 @@
       <p class="pdp-stock out">● <%= t("product.pg_out_of_stock") %></p>
     <% end %>
 
-    <ul class="pdp-perks">
-      <li><strong><%= t("product.pg_warranty") %></strong><span><%= t("product.pg_warranty_text") %></span></li>
-      <li><strong><%= t("product.pg_delivery") %></strong><span><%= t("product.pg_delivery_text") %></span></li>
-      <li><strong><%= t("product.pg_returns") %></strong><span><%= t("product.pg_returns_text") %></span></li>
-    </ul>
+    <% unless @product.hide_warranty %>
+      <ul class="pdp-perks">
+        <li><strong><%= t("product.pg_warranty") %></strong><span><%= t("product.pg_warranty_text") %></span></li>
+        <li><strong><%= t("product.pg_delivery") %></strong><span><%= t("product.pg_delivery_text") %></span></li>
+        <li><strong><%= t("product.pg_returns") %></strong><span><%= t("product.pg_returns_text") %></span></li>
+      </ul>
+    <% end %>
   </div>
 </section>
 
@@ -47,12 +50,24 @@
   <div class="pdp-card">
     <h2><%= t("product.pg_specs") %></h2>
     <table class="spec-table">
-      <tr><th><%= t("product.pg_manufacturer") %></th><td><%= @product.manufacturer %></td></tr>
-      <tr><th><%= t("product.pg_model") %></th><td><%= @product.model_number %></td></tr>
-      <tr><th><%= t("product.pg_load_type") %></th><td><%= opt(@product.load_type) %></td></tr>
-      <tr><th><%= t("product.pg_capacity") %></th><td><%= t("product.pg_capacity_value", value: @product.capacity) %></td></tr>
-      <tr><th><%= t("product.pg_spin") %></th><td><%= t("product.pg_spin_value", value: @product.spin_speed) %></td></tr>
-      <tr><th><%= t("product.pg_energy") %></th><td><span class="energy-badge"><%= @product.energy_class %></span></td></tr>
+      <% if @product.manufacturer.present? %>
+        <tr><th><%= t("product.pg_manufacturer") %></th><td><%= @product.manufacturer %></td></tr>
+      <% end %>
+      <% if @product.model_number.present? %>
+        <tr><th><%= t("product.pg_model") %></th><td><%= @product.model_number %></td></tr>
+      <% end %>
+      <% if @product.load_type.present? %>
+        <tr><th><%= t("product.pg_load_type") %></th><td><%= opt(@product.load_type) %></td></tr>
+      <% end %>
+      <% if @product.capacity.to_f > 0 %>
+        <tr><th><%= t("product.pg_capacity") %></th><td><%= t("product.pg_capacity_value", value: @product.capacity) %></td></tr>
+      <% end %>
+      <% if @product.spin_speed.to_i > 0 %>
+        <tr><th><%= t("product.pg_spin") %></th><td><%= t("product.pg_spin_value", value: @product.spin_speed) %></td></tr>
+      <% end %>
+      <% if @product.energy_class.present? %>
+        <tr><th><%= t("product.pg_energy") %></th><td><span class="energy-badge"><%= @product.energy_class %></span></td></tr>
+      <% end %>
     </table>
   </div>
 

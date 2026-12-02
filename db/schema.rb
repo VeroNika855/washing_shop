@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_11_22_234421) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_02_220800) do
   create_table "admins", force: :cascade do |t|
     t.string "email"
     t.datetime "created_at", null: false
@@ -93,6 +93,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_22_234421) do
     t.boolean "gift_card"
     t.integer "reviews_count"
     t.integer "rating_sum"
+    t.boolean "hide_warranty", default: false, null: false
     t.index ["active"], name: "index_products_on_active"
     t.index ["energy_class"], name: "index_products_on_energy_class"
     t.index ["load_type"], name: "index_products_on_load_type"

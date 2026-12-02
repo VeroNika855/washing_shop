@@ -13,7 +13,7 @@ en:
       one: and %{count} more item
       other: and %{count} more items
   ads:
-    announce_text: Black Friday until November 30 · Free delivery from 10,000 UAH
+    announce_text: Black Friday until December 6 · Free delivery from 10,000 UAH
     announce_link: See deals
     ship_left: Add %{amount} UAH more for free delivery
     ship_free: Congrats! Delivery is free

@@ -52,6 +52,16 @@ class ApplicationController < ActionController::Base
         redirect_to root_path, alert: t("flash.forbidden") unless admin?
   end
 
+    def require_login
+    return if logged_in?
+
+    if request.headers["Accept"].to_s.include?("application/json")
+      render json: { login_url: login_path, error: t("flash.login_required", default: "Увійдіть або зареєструйтесь, щоб продовжити") }, status: :unauthorized
+    else
+      redirect_to login_path, alert: t("flash.login_required", default: "Увійдіть або зареєструйтесь, щоб продовжити")
+    end
+  end
+
   # Вхід: оновлюємо сесію (захист від session fixation), але зберігаємо кошик
   def log_in(user)
     keep = session.to_h.slice("cart", "order_ids", "locale")

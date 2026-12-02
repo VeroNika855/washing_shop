@@ -1,4 +1,6 @@
 class CartController < ApplicationController
+  before_action :require_login
+
   def show
     @items = cart_items
     @total = @items.sum { |item| item[:product].current_price * item[:quantity] }

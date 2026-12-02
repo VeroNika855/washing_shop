@@ -1,4 +1,5 @@
 class OrdersController < ApplicationController
+  before_action :require_login, only: %i[new create]
   before_action :require_cart, only: %i[new create]
   helper_method :gift_in_cart?
 

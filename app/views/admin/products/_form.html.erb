@@ -41,10 +41,14 @@
     <label>Клас енергоефективності</label>
     <%= f.select :energy_class, %w[A B C D E F G], include_blank: "—" %>
 
-
-        <label>Зображення (посилання або шлях)</label>
+    <label>Зображення (посилання або шлях)</label>
     <%= f.text_field :image_url, placeholder: "https://... або /images/washers/model.jpg" %>
-    
+
+    <div class="checkbox-row">
+      <%= f.check_box :hide_warranty %>
+      <%= f.label :hide_warranty, "Не вказувати гарантію" %>
+    </div>
+
     <div class="checkbox-row">
       <%= f.check_box :active %>
       <%= f.label :active, "Показувати в каталозі" %>

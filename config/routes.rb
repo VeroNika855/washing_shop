@@ -36,7 +36,7 @@ Rails.application.routes.draw do
 
   namespace :admin do
     root "dashboard#index"
-    resources :products, except: %i[show destroy] do
+    resources :products, except: :show do
       patch :toggle, on: :member
     end
     resources :promotions, only: :index

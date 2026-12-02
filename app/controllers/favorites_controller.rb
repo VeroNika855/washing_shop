@@ -1,24 +1,12 @@
 class FavoritesController < ApplicationController
-  def index
-    unless logged_in?
-      redirect_to login_path, alert: t("favorites.login_required")
-      return
-    end
+  before_action :require_login
 
+  def index
     ids = Favorite.where(user_id: current_user.id).order(created_at: :desc).pluck(:product_id)
     @products = Product.catalog.where(id: ids).sort_by { |p| ids.index(p.id) }
   end
 
   def toggle
-    unless logged_in?
-      if wants_json?
-        render json: { login_url: login_path }, status: :unauthorized
-      else
-        redirect_to login_path, alert: t("favorites.login_required")
-      end
-      return
-    end
-
     product = Product.catalog.find(params[:product_id])
     favorite = Favorite.find_by(user_id: current_user.id, product_id: product.id)
 

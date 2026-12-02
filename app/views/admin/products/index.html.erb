@@ -46,6 +46,9 @@
             <%= link_to "Редагувати", edit_admin_product_path(product) %>
             <%= button_to (product.active ? "Приховати" : "Показати"),
                           toggle_admin_product_path(product), method: :patch, class: "secondary" %>
+            <%= button_to "Видалити", admin_product_path(product), method: :delete,
+                          class: "secondary",
+                          form: { data: { turbo_confirm: "Видалити товар «#{product.name}»?" } } %>
           </div>
         </td>
       </tr>
