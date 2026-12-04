@@ -1,0 +1,29 @@
+<%= render "admin/nav" %>
+<h1>Адміністратори</h1>
+
+<div class="checkout-form admin-box">
+  <%= form_with model: @new_admin, url: admin_admins_path do |f| %>
+    <label>Електронна пошта нового адміністратора</label>
+    <%= f.email_field :email, placeholder: "name@example.com", required: true %>
+    <%= f.submit "Додати адміністратора" %>
+  <% end %>
+  <p class="muted-text">Користувач із цією поштою отримає доступ до панелі після входу в обліковий запис.</p>
+</div>
+
+<table class="cart-table">
+  <thead>
+    <tr><th>Пошта</th><th>Додано</th><th></th></tr>
+  </thead>
+  <tbody>
+    <% @admins.each do |admin| %>
+      <tr>
+        <td><%= admin.email %></td>
+        <td><%= l(admin.created_at.to_date) %></td>
+        <td>
+          <%= button_to "Видалити", admin_admin_path(admin), method: :delete, class: "secondary",
+                        form: { data: { turbo_confirm: "Видалити адміністратора #{admin.email}?" } } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

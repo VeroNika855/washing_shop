@@ -7,4 +7,5 @@
   <%= link_to admin_callback_requests_path, class: ("active" if request.path.start_with?(admin_callback_requests_path)) do %>
     Дзвінки<% if pending > 0 %> <span class="count-badge"><%= pending %></span><% end %>
   <% end %>
+  <%= link_to "Адміністратори", admin_admins_path, class: ("active" if request.path.start_with?(admin_admins_path)) %>
 </nav>

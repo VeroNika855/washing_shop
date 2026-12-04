@@ -47,5 +47,6 @@ Rails.application.routes.draw do
       resources :notes, only: %i[create destroy], controller: "callback_notes"
     end
     resources :orders, only: %i[index show update]
+    resources :admins, only: %i[index create destroy]
   end
 end

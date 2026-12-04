@@ -30,7 +30,12 @@
     <%= f.number_field :stock, min: 0 %>
 
     <label>Тип завантаження</label>
-    <%= f.select :load_type, %w[Фронтальне Вертикальне], include_blank: "—" %>
+    <%= f.text_field :load_type, list: "load_types", placeholder: "Оберіть або впишіть новий" %>
+    <datalist id="load_types">
+      <% (%w[Фронтальне Вертикальне] + Product.where.not(load_type: [nil, ""]).distinct.pluck(:load_type)).uniq.each do |v| %>
+        <option value="<%= v %>"></option>
+      <% end %>
+    </datalist>
 
     <label>Місткість, кг</label>
     <%= f.number_field :capacity, step: 0.1, min: 0 %>
@@ -39,14 +44,19 @@
     <%= f.number_field :spin_speed, min: 0 %>
 
     <label>Клас енергоефективності</label>
-    <%= f.select :energy_class, %w[A B C D E F G], include_blank: "—" %>
+    <%= f.text_field :energy_class, list: "energy_classes", placeholder: "Оберіть або впишіть новий" %>
+    <datalist id="energy_classes">
+      <% (%w[A B C D E F G] + Product.where.not(energy_class: [nil, ""]).distinct.pluck(:energy_class)).uniq.each do |v| %>
+        <option value="<%= v %>"></option>
+      <% end %>
+    </datalist>
 
     <label>Зображення (посилання або шлях)</label>
     <%= f.text_field :image_url, placeholder: "https://... або /images/washers/model.jpg" %>
 
     <div class="checkbox-row">
       <%= f.check_box :hide_warranty %>
-      <%= f.label :hide_warranty, "Не вказувати гарантію" %>
+      <%= f.label :hide_warranty, "Не показувати гарантію, доставку та повернення" %>
     </div>
 
     <div class="checkbox-row">
